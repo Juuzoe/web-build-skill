@@ -99,7 +99,7 @@ Read `phases.md` first, always. Then read what your current phase needs.
 | `references/states.md` | Phase 3 onward. The eight component states and ten screen states, what each must contain, and the skeleton rules |
 | `references/stack.md` | Phase 1. Stack decisions with a stated default and the conditions that justify deviating, plus what not to install |
 | `references/tokens.md` | Phase 1. The token layer per framework, and how to make framework defaults unreachable rather than merely discouraged |
-| `references/patterns.md` | Phase 4. Tables, forms, navigation, search, filters, dialogs, settings, onboarding, each done correctly once with the reasoning |
+| `references/patterns.md` | Phase 4. Tables, forms, navigation, search, filters, dialogs, settings, onboarding, each done correctly once with the reasoning, plus the twenty-detail layer (command menu, shortcut hints, SWR, prefetch, placeholders, sheets, safe triangle…) |
 | `references/data-layer.md` | Phase 4. Fetching, mutation, optimistic update, URL as state, cache invalidation, error propagation, auth boundaries |
 | `references/shipping.md` | Phase 6 and after. The API error envelope and status codes, pagination shapes, the feature-flag lifecycle, release and migration safety, and the four things worth observing on day one |
 | `references/harden.md` | Phase 6. Accessibility, performance budget, security, error boundaries, and the edge cases that only appear in production |

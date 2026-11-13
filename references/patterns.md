@@ -229,6 +229,40 @@ Kanban needs a non-pointer path to move a card (A92) — a move-to menu, or arro
 
 ---
 
+## The detail layer: twenty things the best apps do
+
+Each one is small, and together they decide whether an app feels built or generated. Where this
+skill already covers one, follow the pointer. The rest are specified here. List from murphmaxxing's
+"20 UI details the best apps have" (TikTok, 2026); the implementation notes are this skill's.
+
+| # | Detail | Do this |
+|---|---|---|
+| 1 | Skeleton loaders | At the real shape, only after ~200 ms, no shimmer sweep (`motion.md` §4, §6) |
+| 2 | Optimistic updates | `data-layer.md` §3, with rollback and a visible error |
+| 3 | Command menu | `Cmd/Ctrl+K` once the app has more than ~15 destinations or actions. Opens instantly; searches actions *and* records |
+| 4 | Shortcut hints | Show the shortcut in menu items and tooltips (`<kbd>⌘K</kbd>`, Ctrl on Windows and Linux), plus `aria-keyshortcuts`. A shortcut nobody can discover doesn't exist |
+| 5 | Undo toasts | "Confirmation versus undo" above: act now, offer undo for ~5 s, commit after |
+| 6 | Stale-while-revalidate | Show cached data instantly and refresh behind it (TanStack Query, SWR, Next's cache). Mark the refresh quietly, never with a blocking spinner |
+| 7 | Prefetch and prerender | Prefetch likely next routes on hover or viewport (Next `<Link>` does in production). For multi-page apps, the Speculation Rules API (`<script type="speculationrules">`) |
+| 8 | Image placeholders | `width`/`height` or `aspect-ratio` on every image, plus a blurred or colour placeholder (`next/image placeholder="blur"`, BlurHash, ThumbHash). Never a grey box that pops |
+| 9 | View transitions | `motion.md` §4, route changes: only where they aid orientation, and off under reduced motion |
+| 10 | Swipe-to-dismiss sheets | Mobile bottom sheets follow the finger 1:1, dismiss past a distance *or* velocity threshold, rubber-band upward, and still close by button and `Escape` (Vaul, or pointer events on `<dialog>`) |
+| 11 | Interruptible animation | Anything the user can toggle mid-flight reverses from where it is: CSS transitions or springs, not keyframes |
+| 12 | Back closes the overlay | On mobile, a full-screen sheet or dialog pushes a history entry so the back gesture (Android predictive back, iOS swipe) closes it instead of leaving the page |
+| 13 | Hit slop | Hit areas bigger than the drawing: `::after { inset: -8px }` to reach 44 px on touch (`ux-laws` FITTS) |
+| 14 | Safe-area insets | `viewport-fit=cover` + `padding-bottom: env(safe-area-inset-bottom)` on fixed bars (`responsive.md`) |
+| 15 | One-time-code autofill | One input, `autocomplete="one-time-code"`, `inputmode="numeric"`, paste of the whole code accepted. Six boxes only if paste and SMS autofill still work |
+| 16 | Tabular numbers | `font-variant-numeric: tabular-nums` on anything that changes or lines up: tables, timers, prices, counters |
+| 17 | Balanced headlines | `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs: no orphans, no ragged one-word last lines |
+| 18 | Continuous corners | Smooth (squircle) corners only on app-icon-like objects, via `corner-shape: squircle` where supported. Not on everything (`stop-design-slop` #290) |
+| 19 | Idempotency keys | Every create or charge carries an `Idempotency-Key` so a retry or double-click can't do it twice (`data-layer.md`; Stripe accepts the header) |
+| 20 | Safe triangle on submenus | Moving diagonally toward an open submenu must not close it. Use a menu primitive with a pointer grace area (Radix, Ariakit, React Aria), never a hover-only `:hover` cascade |
+
+Check: walk the primary surface once on a phone and once by keyboard with this table open.
+Anything absent that the surface needs is a phase-5 item, not polish for later.
+
+---
+
 ## The pattern that is not on this list
 
 Whatever your app actually is. These nine cover the scaffolding every app shares — which is exactly the part that, done by default, makes every app look the same. The surface that makes your app worth using is the one your domain requires, and it will not be in any pattern library. Spend the time you saved here on that one.

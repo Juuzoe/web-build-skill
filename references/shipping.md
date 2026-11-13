@@ -2,6 +2,12 @@
 
 Phase 6 and after. The skill's phases end at VERIFY, which is where an app is *correct*. This file is what stands between correct and *operable* — the layer where a working app either becomes a product someone can run, or becomes the thing that pages you at 3am with no information.
 
+**Before the first real user arrives, run the `launch-check` skill** if it is installed. Its scanner
+catches the launch-day embarrassments (lorem ipsum, default favicon, no social image, test keys,
+`console.log`, localhost URLs, public source maps). Its checklist covers the real-card purchase,
+password reset, uptime alerts, spend caps and kill switches, and its legal list covers the
+per-visitor traps (Google Fonts, session replay, unsubscribe, renewal terms, DMCA, minimum age).
+
 **Flag taxonomy and the API envelope adapted from `alirezarezvani/claude-skills` (`feature-flags-architect`, `api-design-reviewer`), corrected and bound to this skill's error model.**
 
 ---

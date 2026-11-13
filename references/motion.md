@@ -126,6 +126,30 @@ Scale from their **trigger's** origin, so the spatial relationship is legible:
 ```
 Modals are the exception — they are centered and unanchored, so they scale from their own center.
 
+### Small moves that separate crafted from default
+- **Exit back to the trigger.** A popover or menu that grew from its trigger shrinks back into it.
+  Fading out toward the centre breaks the spatial story the entrance told.
+- **New state in while the old one leaves.** Overlap the two (crossfade) rather than out-then-in,
+  which doubles the wait.
+- **Icon swaps crossfade with scale and blur.** Copy → check: the old icon goes to `scale(0.8)`,
+  `blur(2px)`, `opacity: 0` while the new one comes in from the same, about 150 ms. Never a hard swap.
+- **Reveals use a mask, not a slide.** `clip-path` or `mask-image` for reveals and colour changes
+  that should feel like the surface changing, not an object moving.
+- **Rubber-band past drag boundaries.** Past the edge, move a fraction of the pointer distance
+  (≈0.2, decreasing) and spring back on release. A hard stop feels broken.
+- **Shared objects keep their identity.** When the same object moves between two layouts, animate
+  it as one element: Motion's `layoutId`, or the same `view-transition-name` on both.
+- **No spring bounce on everyday transitions.** Bounce belongs to physical, user-thrown objects (a
+  released drag, a flicked sheet). On dialogs, menus and toasts it reads as toy-like.
+- **Frequency of use sets the budget.** The more often an interaction happens, the less it
+  animates. Emil Kowalski's rule is §1 of this file in one line.
+
+**Marketing pages differ, on purpose.** A page seen once can afford dropdowns at 150–250 ms,
+entrances staggered ~30 ms per row, and arcs on moving objects (charles.unemployed's motion rules,
+TikTok, 2026). In the app, keep this file's numbers. For motion work beyond these defaults, use
+Emil Kowalski's skills if installed: `animate` to build, `review-animations` to audit, `gestures`
+for drag and sheets.
+
 ### Rows and list changes
 - **Appearing rows:** fade in, no slide, no stagger. A staggered list is charming once and slow forever.
 - **Removed rows:** collapse the height so the list does not jump, then remove. Or, better, keep the row with an undo affordance for a few seconds and remove it silently after (A78).
