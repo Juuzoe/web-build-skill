@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.1, 2026-11-14
+
+- `gates.sh` section 8, the detail layer: warnings for tables without tabular numbers, no `text-wrap`, shortcuts handled but never shown, fixed bars without safe-area padding, OTP fields without `one-time-code`, images without dimensions, and Stripe create calls without an idempotency key. Tried read-only on censt-app and jlocate.
+
 ## v1.1.0, 2026-11-13
 
 From the user's saved UI videos (murphmaxxing's "20 UI details", charles.unemployed's motion rules,

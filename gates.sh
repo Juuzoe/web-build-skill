@@ -175,6 +175,34 @@ echo; echo "${bold}7. Bundle${off}"
 gate warn "barrel imports of big libs" "A122" \
   "from '(lucide-react|react-icons|@mui/material|@mui/icons-material|lodash|date-fns|@tabler/icons-react)'"
 
+# ── 8. Detail layer (patterns.md, "twenty things") — warnings only ───────────
+# Presence checks: each fires when the app has the surface and nothing anywhere handles the detail.
+echo; echo "${bold}8. Detail layer${off}"
+none() { [ -z "$(scan "$1" "${2:-}" | grep -vE "$TESTS" | head -1)" ]; }   # true when no match exists
+note=""
+none 'tabular-nums|font-variant-numeric' && ! none '<table|<Table|<td|role="grid"' && note="tables exist and nothing sets tabular-nums"
+emit warn "tabular numbers" "patterns.md #16" "$note"
+note=""; none 'text-wrap|text-balance|text-pretty' && note="no text-wrap: balance / pretty anywhere"
+emit warn "balanced headlines" "patterns.md #17" "$note"
+note=""; none '<kbd|aria-keyshortcuts|<Kbd' && ! none 'metaKey|ctrlKey' && note="keyboard shortcuts are handled but never shown (<kbd>, aria-keyshortcuts)"
+emit warn "shortcut hints" "patterns.md #4" "$note"
+note=""; none 'safe-area-inset' && ! none 'fixed[^"]*bottom-0|bottom-0[^"]*fixed|position:[[:space:]]*fixed' && note="fixed bars exist and nothing pads for env(safe-area-inset-*)"
+emit warn "safe-area insets" "patterns.md #14" "$note"
+# an OTP field in a file that never says one-time-code
+otp="$(scan 'otp|one[- ]time|verification[- ]code|6[- ]digit' ci "tsx,jsx,vue,svelte,astro,html" | grep -vE "$TESTS" | cut -d: -f1 | sort -u || true)"
+otpbad=""
+for f in $otp; do grep -q '<input\|<Input\|InputOTP' "$f" 2>/dev/null && ! grep -q 'one-time-code' "$f" 2>/dev/null && otpbad="$otpbad$f"$'
+'; done
+emit warn "OTP field without autofill" "patterns.md #15" "$(printf '%s' "$otpbad" | sed '/^$/d')"
+img="$(scan '<img[^>]*>' | grep -vE "$TESTS" | grep -vE 'width=|height=|[[:space:]]fill([[:space:]]|>|=)|aspect-' || true)"
+emit warn "images without dimensions" "patterns.md #8" "$img"
+# a Stripe create call in a file that never passes an idempotency key
+pay="$(scan 'stripe\.[a-zA-Z.]+\.create\(' "" "ts,tsx,js,mjs" | grep -vE "$TESTS" | cut -d: -f1 | sort -u || true)"
+paybad=""
+for f in $pay; do grep -q 'idempotencyKey\|Idempotency-Key' "$f" 2>/dev/null || paybad="$paybad$f"$'
+'; done
+emit warn "create/charge without idempotency key" "patterns.md #19" "$(printf '%s' "$paybad" | sed '/^$/d')"
+
 # ── Summary ───────────────────────────────────────────────────────────────────
 echo
 if [ "$FAILED" -eq 0 ] && [ "$WARNED" -eq 0 ]; then
