@@ -185,4 +185,4 @@ grep -rEin 'something went wrong|an error occurred|>\s*(Success|Error|No data|No
 
 ## 7. Longer-form prose
 
-Marketing pages, docs, changelogs and blog posts are a different craft with different tells. Load `stop-slop` (Anthropic) for those. This file covers only what appears inside the product, where every string is functional and the constraint is different: in UI copy, brevity is not a style preference, it is the requirement.
+Marketing pages, docs, changelogs and blog posts are a different craft with different tells. Load `humanizer` for those. This file covers only what appears inside the product, where every string is functional and the constraint is different: in UI copy, brevity is not a style preference, it is the requirement.

@@ -241,4 +241,4 @@ Use when the host provides them, skip silently otherwise.
 | `web-design-guidelines` | 7 | Vercel Web Interface Guidelines as a lint pass |
 | `fortify` | 6 | Security review when the app has auth, payments, uploads, or a database |
 | `dataviz` | 4 | Any chart, before the first line of chart code |
-| `stop-slop` (Anthropic) | 5 | Marketing copy, docs and blog prose. UI copy is covered here |
+| `humanizer` | 5 | Marketing copy, docs and blog prose. UI copy is covered here |
