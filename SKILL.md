@@ -128,6 +128,8 @@ The five commitments carry over from `stop-design-slop` and gain a sixth for app
 5. **Named exception** — the one place the system is deliberately broken.
 6. **The competence moment** — the one interaction that makes an experienced user think *someone who does this job built this*. A keyboard path through the primary task; a bulk operation that actually bulk-operates; a default that is already right; a paste that parses. Name it in `PRODUCT.md`. This is the highest-signal element in an app and it is never produced by deferring.
 
+**Reject the obvious (every mode, before proposing any page layout or main headline).** Write down the most predictable layout or headline for this brief. Then offer at least three options that clearly differ from it and from each other. Every option must suit the client's trade and stay readable and usable.
+
 ## Phase 1 — FOUNDATION
 
 Read `stack.md` and `tokens.md`.
