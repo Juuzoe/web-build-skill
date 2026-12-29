@@ -36,7 +36,7 @@ component cannot ship without them.
 |---|---|---|
 | When | Code exists | Code does not exist yet, or you are extending it |
 | Output | Findings, tiers, a score | Working code, three spec files, passing gates |
-| Catalog | 287 tells, diagnostic | 224 app tells, each with its fix inline |
+| Catalog | 292 tells, diagnostic | 224 app tells, each with its fix inline |
 | Scope | Sites and pages: visual and copy | Apps: shell, data, forms, state, engineering |
 
 They compose. For colour math, type selection or a named art direction, this skill hands off to
@@ -128,14 +128,15 @@ what stops ninety files from each carrying their own approximate gray.
 | `references/shipping.md` | The API envelope, the feature-flag lifecycle, release safety, observability |
 | `references/harden.md` | Accessibility, performance budget, security, and the paths that exist in production alone |
 | `references/verify.md` | Runnable gates, the exercise list, the judge rubric, the two scores |
-| `gates.sh` | 26 binary checks, ripgrep or plain grep |
+| `gates.sh` | 36 binary checks on a built TypeScript app, ripgrep or plain grep |
 | `examples/` | A filled `PRODUCT.md`, `DESIGN.md`, `STACK.md`, and an annotated before/after surface |
 | `codex/` | The Codex port: one self-contained prompt plus always-on `AGENTS.md` rules |
 
 ## The gates
 
-`gates.sh` runs 26 binary checks against a source tree. No taste involved, and it works with ripgrep
-or plain grep so it runs in a bare container.
+`gates.sh` runs 36 binary checks on a built TypeScript app: 33 on the source, plus the build, the
+typecheck and a search of the built bundle for secrets. A lint script and server actions add one
+check each. It works with ripgrep or plain grep, so it runs in a bare container.
 
 ```bash
 ./gates.sh src
@@ -148,7 +149,7 @@ strings, view state held in `useState` instead of the URL, secrets in the built 
 server actions with no auth check.
 
 Machines can check that much. The fifteen-minute exercise list in `references/verify.md` finds more
-than all 26 gates combined, because it makes you delete the data, kill the network, and press the
+than all the gates combined, because it makes you delete the data, kill the network, and press the
 back button.
 
 ## The ship gate

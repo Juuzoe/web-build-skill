@@ -15,7 +15,7 @@ into the code — never by auditing for it afterward.
 - **Builds the states before the happy path.** Ten screen states, eight component states, both
   empty states. This is where an app gives itself away, and it is the half a landing-page checklist
   never covers.
-- **Ships runnable gates.** 26 binary checks, plus a fifteen-minute exercise list that finds more
+- **Ships runnable gates.** 36 binary checks on a built TypeScript app, plus a fifteen-minute exercise list that finds more
   than every gate combined.
 
 ## Codex vs the Claude Code skill
@@ -37,7 +37,7 @@ Same phases, same catalog, same ship gate. Three adaptations:
 ## Install
 
 ```bash
-git clone https://github.com/<you>/build-web-app-skill.git /tmp/bwa
+git clone https://github.com/Juuzoe/web-build-skill.git /tmp/bwa
 mkdir -p ~/.codex/prompts
 cp /tmp/bwa/codex/prompts/build-web-app.md ~/.codex/prompts/build-web-app.md
 cp /tmp/bwa/gates.sh ./gates.sh && chmod +x ./gates.sh    # optional, per project

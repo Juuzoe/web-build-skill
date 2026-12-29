@@ -40,7 +40,7 @@ This has three consequences that set how this skill works.
 |---|---|---|
 | When | Code exists | Code does not exist yet, or is being extended |
 | Output | Findings, tiers, a score | Working code, three spec files, passing gates |
-| Catalog | 287 tells, diagnostic | 224 app tells, each with its fix inline |
+| Catalog | 292 tells, diagnostic | 224 app tells, each with its fix inline |
 | Scope | Sites and pages: visual and copy | Apps: shell, data, forms, state, engineering |
 | Verdict | "Here is what is wrong" | "Here is the app, here is what it commits to" |
 
@@ -104,10 +104,10 @@ Read `phases.md` first, always. Then read what your current phase needs.
 | `references/shipping.md` | Phase 6 and after. The API error envelope and status codes, pagination shapes, the feature-flag lifecycle, release and migration safety, and the four things worth observing on day one |
 | `references/harden.md` | Phase 6. Accessibility, performance budget, security, error boundaries, and the edge cases that only appear in production |
 | `references/verify.md` | Phase 7. The runnable gates, the judge rubric, the two scores, and what to do when a gate fails |
-| `gates.sh` | Phase 7, runnable. `SKIP_BUILD=1 ./gates.sh src` — 26 binary checks on ripgrep or plain grep, no other dependency |
+| `gates.sh` | Phase 7, runnable. `SKIP_BUILD=1 ./gates.sh src` — 33 binary checks on the source, with ripgrep or plain grep, no other dependency |
 | `examples/` | A filled `PRODUCT.md`, `DESIGN.md` and `STACK.md` for one real-shaped domain, plus a `surface-before.tsx` / `surface-after.tsx` pair with every tell annotated. **Read the example's README before copying anything from it** |
 
-Design-system depth lives in the sibling skill and is not duplicated here: color and type derivation in `stop-design-slop/references/derivation.md`, 13 named directions in `directions.md`, 64 craft details in `craft-details.md`. When that skill is absent, `tokens.md` carries a reduced derivation that is enough to ship.
+Design-system depth lives in the sibling skill and is not duplicated here: color and type derivation in `stop-design-slop/references/derivation.md`, 14 named directions in `directions.md`, 64 craft details in `craft-details.md`. When that skill is absent, `tokens.md` carries a reduced derivation that is enough to ship.
 
 ## Phase 0 — COMMIT
 

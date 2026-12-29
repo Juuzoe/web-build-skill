@@ -298,7 +298,7 @@ Timezones. Refresh mid-flow. The back button everywhere. Safari.
 # Phase 7 — VERIFY
 
 ### Gates
-If the repo has `gates.sh` from this skill, run it: `SKIP_BUILD=1 ./gates.sh src` (26 checks,
+If the repo has `gates.sh` from this skill, run it: `SKIP_BUILD=1 ./gates.sh src` (33 source checks,
 runs on ripgrep or plain grep). Otherwise run
 these directly (`rg` or `grep -rEn`), each of which should be empty:
 
